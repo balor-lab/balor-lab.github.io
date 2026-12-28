@@ -55,6 +55,13 @@ h2{font-size:clamp(30px,4vw,46px)}
 .works h2{margin-bottom:52px}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vw,18px)}
 .trio img,.shot img{border-radius:clamp(10px,1.4vw,18px);border:1px solid #0c2025}
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,40px)}
+.rank div{border-top:3px solid var(--gold);padding-top:14px}
+.rank dt{font-weight:500;font-size:16px;color:var(--soft)}
+.rank dd{font-family:Balor,"Noto Serif TC",serif;font-weight:900;font-size:clamp(40px,4.6vw,56px);line-height:1.15;color:var(--ink)}
+.rank dd.s{font:500 17px/1.7 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--soft);margin-top:8px}
+@media(max-width:560px){.rank{grid-template-columns:1fr;gap:30px}}
+dl.rank{border-top:0}dl.rank>div{display:flex;flex-direction:column;border-bottom:0;padding-bottom:0}
 .sell{background:var(--deeper);color:#e9f2f0}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:64px}
 .sell h2{font-size:30px;margin-bottom:18px}
@@ -109,6 +116,9 @@ section{padding:64px 0}.work+.work{margin-top:72px}
 <div class="links"><a href="https://github.com/xeno-hf/XenoBrex">XenoBrex source</a></div></div>
 <div class="shot"><img src="../img/xb-en.webp" width="1700" height="1080" alt="XenoBrex on desktop: fuel table" loading="lazy"></div></article>
 <p class="note" style="margin-top:40px">Some features of both apps have not been tested on real hardware, and neither have some platforms. Read the notes before you download.</p>
+<article class="work rex" style="margin-top:88px"><div><h3>HWBOT</h3><p>HentaiP's PC benchmark rankings on HWBOT as of December 28, 2026.</p>
+<div class="links"><a href="https://hwbot.org/users/hentaip">HWBOT profile</a></div></div>
+<dl class="rank"><div><dt>Career</dt><dd>Top 1.7% worldwide</dd><dd class="s">#3,878 of 228,311<br>#19 in Taiwan</dd></div><div><dt>2026 season</dt><dd>Top 8% worldwide</dd><dd class="s">#702 of 8,868<br>#7 in Taiwan</dd></div></dl></article>
 </div></section>
 <section class="sell" id="price"><div class="w cols">
 <div><h2>AI assistants</h2>

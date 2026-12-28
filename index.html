@@ -55,6 +55,13 @@ h2{font-size:clamp(30px,4vw,46px)}
 .works h2{margin-bottom:52px}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vw,18px)}
 .trio img,.shot img{border-radius:clamp(10px,1.4vw,18px);border:1px solid #0c2025}
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,40px)}
+.rank div{border-top:3px solid var(--gold);padding-top:14px}
+.rank dt{font-weight:500;font-size:16px;color:var(--soft)}
+.rank dd{font-family:Balor,"Noto Serif TC",serif;font-weight:900;font-size:clamp(40px,4.6vw,56px);line-height:1.15;color:var(--ink)}
+.rank dd.s{font:500 17px/1.7 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--soft);margin-top:8px}
+@media(max-width:560px){.rank{grid-template-columns:1fr;gap:30px}}
+dl.rank{border-top:0}dl.rank>div{display:flex;flex-direction:column;border-bottom:0;padding-bottom:0}
 .sell{background:var(--deeper);color:#e9f2f0}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:64px}
 .sell h2{font-size:30px;margin-bottom:18px}
@@ -109,6 +116,9 @@ section{padding:64px 0}.work+.work{margin-top:72px}
 <div class="links"><a href="https://github.com/xeno-hf/XenoBrex">XenoBrex 原始碼</a></div></div>
 <div class="shot"><img src="img/xb.webp" width="1700" height="1080" alt="XenoBrex 電腦版：燃油調整表" loading="lazy"></div></article>
 <p class="note" style="margin-top:40px">兩套都有部分功能和平台還沒在實機測過，下載前請看說明。</p>
+<article class="work rex" style="margin-top:88px"><div><h3>HWBOT</h3><p>HentaiP 在國際電腦跑分網站的名次，截至 2026 年 12 月 28 日。</p>
+<div class="links"><a href="https://hwbot.org/users/hentaip">HWBOT 成績</a></div></div>
+<dl class="rank"><div><dt>生涯排名</dt><dd>全球前 1.7%</dd><dd class="s">228,311 人中第 3,878 名<br>台灣第 19 名</dd></div><div><dt>2026 年賽季</dt><dd>全球前 8%</dd><dd class="s">8,868 人中第 702 名<br>台灣第 7 名</dd></div></dl></article>
 </div></section>
 <section class="sell" id="price"><div class="w cols">
 <div><h2>AI 助理</h2>
