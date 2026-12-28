@@ -73,6 +73,14 @@ dd.d{grid-column:1/-1}
 dd.p{color:#fff;font-weight:700;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .p small{font-weight:500;font-size:14px;color:var(--mist)}
 .terms{margin-top:18px;color:var(--mist);font-size:16px}
+.how .w{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px;align-items:start}
+.how ol{list-style:none;padding:0;counter-reset:s;margin-top:24px}
+.how li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-top:1px solid var(--line)}
+.how li::before{content:counter(s);font:900 26px/1.2 Balor,serif;color:var(--deep)}
+.vow{border-top:3px solid var(--gold);padding-top:22px}
+.vow p{font-size:18px;color:var(--soft);margin-top:14px}
+.vow strong{display:block;font:900 clamp(34px,4.4vw,52px)/1.25 Balor,"Noto Serif TC",serif;color:var(--ink)}
+@media(max-width:860px){.how .w{grid-template-columns:1fr}}
 .ask{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;align-items:start}
 ol{padding-left:1.4em}
 li{padding:3px 0}
@@ -92,6 +100,7 @@ section{padding:64px 0}.work+.work{margin-top:72px}
 .phones img{animation:up .9s cubic-bezier(.2,.8,.2,1) both}.phones .b{animation-delay:.14s}
 @keyframes up{from{transform:translateY(70px)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#ask{border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -138,6 +147,11 @@ section{padding:64px 0}.work+.work{margin-top:72px}
 </dl>
 <p class="terms">依內容報價。清單上沒有的也可以問。</p></div>
 </div><div class="w"><p class="terms">NT$8,000 以下先付清。超過 NT$8,000，開工前付一半，驗收後付另一半。</p></div></section>
+<section class="how"><div class="w">
+<div><h2>維修怎麼進行</h2>
+<ol role="list"><li>寫信說哪裡壞了、用什麼電腦。</li><li>我們先回覆能不能修，不能修就不收錢。</li><li>付款後，我們遠端維修。</li><li>你試過能用，才算修好。</li></ol></div>
+<div class="vow"><strong>修不好，全額退費。</strong><p>限維修。修好後 7 天內，同樣的問題再發生，我們免費處理。</p></div>
+</div></section>
 <section id="ask"><div class="w ask">
 <div><h2>來信詢價</h2><p class="note">我們會先回覆能不能做、預估費用。</p></div>
 <div><ol>

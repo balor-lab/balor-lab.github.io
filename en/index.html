@@ -73,6 +73,14 @@ dd.d{grid-column:1/-1}
 dd.p{color:#fff;font-weight:700;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .p small{font-weight:500;font-size:14px;color:var(--mist)}
 .terms{margin-top:18px;color:var(--mist);font-size:16px}
+.how .w{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px;align-items:start}
+.how ol{list-style:none;padding:0;counter-reset:s;margin-top:24px}
+.how li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-top:1px solid var(--line)}
+.how li::before{content:counter(s);font:900 26px/1.2 Balor,serif;color:var(--deep)}
+.vow{border-top:3px solid var(--gold);padding-top:22px}
+.vow p{font-size:18px;color:var(--soft);margin-top:14px}
+.vow strong{display:block;font:900 clamp(34px,4.4vw,52px)/1.25 Balor,"Noto Serif TC",serif;color:var(--ink)}
+@media(max-width:860px){.how .w{grid-template-columns:1fr}}
 .ask{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;align-items:start}
 ol{padding-left:1.4em}
 li{padding:3px 0}
@@ -92,6 +100,7 @@ section{padding:64px 0}.work+.work{margin-top:72px}
 .phones img{animation:up .9s cubic-bezier(.2,.8,.2,1) both}.phones .b{animation-delay:.14s}
 @keyframes up{from{transform:translateY(70px)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#ask{border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -138,6 +147,11 @@ section{padding:64px 0}.work+.work{margin-top:72px}
 </dl>
 <p class="terms">Quoted per project. Not on the list? Ask.</p></div>
 </div><div class="w"><p class="terms">Up to US$399: paid in full before work starts. Above that: half before we start, half after you accept the work.</p></div></section>
+<section class="how"><div class="w">
+<div><h2>How a repair works</h2>
+<ol role="list"><li>Email us about the problem and tell us which computer you use.</li><li>We tell you whether we can fix it. If we can't, you pay nothing.</li><li>Once you have paid, we do the repair remotely.</li><li>You test it and confirm the problem is fixed.</li></ol></div>
+<div class="vow"><strong>Not fixed? Full refund.</strong><p>Repairs only. If the same problem comes back within 7 days, we handle it at no charge.</p></div>
+</div></section>
 <section id="ask"><div class="w ask">
 <div><h2>Get a quote</h2><p class="note">We're based in Taiwan (UTC+8) and work by email in English or Chinese. We'll first tell you whether we can help and give you a rough estimate.</p></div>
 <div><ol>
