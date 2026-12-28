@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Balor Lab 巴洛爾研究所｜寫 App，裝 AI 助理</title>
-<meta name="description" content="客製 App、設備數據、AI 助理安裝與維修。ReX 和 XenoBrex 的開發者。">
+<title>Balor Lab 巴洛爾研究所｜電腦溝通師</title>
+<meta name="description" content="電腦或 AI 助理怪怪的？寫信說給我們聽。諮詢一次 NT$1,500，全程文字。也接 OpenClaw、Hermes 維修和客製開發。">
 <meta name="theme-color" content="#0a2f35">
 <link rel="canonical" href="https://balor-lab.github.io/">
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://balor-lab.github.io/"><link rel="alternate" hreflang="en" href="https://balor-lab.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://balor-lab.github.io/en/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://balor-lab.github.io/">
 <meta property="og:title" content="Balor Lab 巴洛爾研究所">
-<meta property="og:description" content="寫 App，裝 AI 助理。">
+<meta property="og:description" content="電腦溝通師。">
 <meta property="og:image" content="https://balor-lab.github.io/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a2f35'/%3E%3Cpath d='M10 7h8a5 5 0 0 1 2 9.5a5 5 0 0 1-2 9.5h-8zM14 11v4h4a2 2 0 0 0 0-4zM14 18v4h4a2 2 0 0 0 0-4z' fill='%23eab54d'/%3E%3C/svg%3E">
@@ -40,10 +40,6 @@ h1{font-size:clamp(44px,6.5vw,82px)}
 .lead{color:#d5e5e2;font-size:19px;max-width:25em;margin:22px 0 32px}
 .btn{display:inline-block;background:var(--gold);color:#271b00;font-weight:800;font-size:18px;line-height:1.3;padding:15px 28px;border-radius:6px;text-decoration:none}
 .btn:hover{background:#f6c86c}
-.phones{position:relative;align-self:end;height:min(620px,78vh);min-height:440px}
-.phones img{position:absolute;width:min(290px,54%);border-radius:26px;border:6px solid #03161a;background:#03161a}
-.phones .a{left:3%;top:0;z-index:2}
-.phones .b{right:0;top:96px}
 section{padding:88px 0}
 h2{font-size:clamp(30px,4vw,46px)}
 .work{display:grid;gap:36px 56px;align-items:center}
@@ -52,6 +48,20 @@ h2{font-size:clamp(30px,4vw,46px)}
 .work p{max-width:27em;margin:10px 0 18px;color:var(--soft)}
 .links{display:flex;flex-wrap:wrap;gap:8px 24px}
 .links a{font-weight:700;text-underline-offset:5px;text-decoration-color:var(--gold);text-decoration-thickness:3px;padding:5px 0}
+.rx{background:#fbfcf9;color:var(--ink);border-top:10px solid var(--gold);padding:28px clamp(20px,3vw,36px) 32px;max-width:460px;width:100%;justify-self:end}
+.rx .t{display:flex;justify-content:space-between;align-items:baseline;font:900 24px/1.3 Balor,"Noto Serif TC",serif;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.rx .t small{font:500 14px/1.4 system-ui,sans-serif;color:var(--soft)}
+.rx dl{border:0}.rx dl>div{display:block;border-bottom:1px solid var(--line);padding:14px 0}
+.rx dl>div:last-child{border-bottom:0;padding-bottom:0}
+.rx dt{font-size:14px;font-weight:700;color:var(--soft)}.rx dd{color:var(--ink);font-size:18px;line-height:1.6}
+.rx ol{padding-left:1.3em}
+.talk .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px 72px;align-items:start}
+.talk .fee{font:900 clamp(40px,5vw,60px)/1.2 Balor,serif;margin-top:18px}
+.talk .fee small{display:block;margin-top:4px;font:500 17px/1.4 system-ui,sans-serif;color:var(--soft)}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:15px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font:900 26px/1.2 Balor,serif;color:var(--deep)}
+@media(max-width:860px){.talk .w{grid-template-columns:1fr}.rx{justify-self:start;margin-bottom:52px}}
 .works h2{margin-bottom:52px}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vw,18px)}
 .trio img,.shot img{border-radius:clamp(10px,1.4vw,18px);border:1px solid #0c2025}
@@ -92,13 +102,12 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px
 @media(min-width:861px){.rex{grid-template-columns:.72fr 1.28fr}.xb{grid-template-columns:1.5fr .7fr}.xb .shot{order:-1}}
 @media(max-width:860px){
 .stage{grid-template-columns:1fr;gap:44px;padding-top:26px;min-height:0}
-.phones{height:clamp(380px,104vw,600px);min-height:0;width:min(100%,520px);margin-inline:auto}
 section{padding:64px 0}.work+.work{margin-top:72px}
 .cols,.ask{grid-template-columns:1fr;gap:52px}.ask{gap:22px}}
 @media(max-width:22em){dl>div{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){
-.phones img{animation:up .9s cubic-bezier(.2,.8,.2,1) both}.phones .b{animation-delay:.14s}
-@keyframes up{from{transform:translateY(70px)}}}
+.rx{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(50px)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #ask{border-top:1px solid var(--line)}
 </style>
@@ -106,36 +115,31 @@ section{padding:64px 0}.work+.work{margin-top:72px}
 <body>
 <header class="hero"><div class="w">
 <nav aria-label="主選單"><a class="sign" href="/">Balor Lab<small>巴洛爾研究所</small></a>
-<div><a href="#works">作品</a><a href="#price">服務</a><a href="#ask">詢價</a><a href="en/" hreflang="en" lang="en">English</a></div></nav>
+<div><a href="#talk">諮詢</a><a href="#price">服務</a><a href="#works">作品</a><a href="#ask">聯絡</a><a href="en/" hreflang="en" lang="en">English</a></div></nav>
 <div class="stage">
-<div><h1><span>寫 App，</span><span>裝 AI 助理。</span></h1>
-<p class="lead">市面上買不到的工具，我們寫給你。每週重複的工作，教 AI 助理替你做。</p>
-<a class="btn" href="#ask">詢價</a></div>
-<div class="phones"><img class="a" src="img/rex-cruise.webp" width="640" height="1315" alt="ReX 巡航儀表：時速、轉速、溫度與電量" fetchpriority="high"><img class="b" src="img/rex-scope.webp" width="640" height="1315" alt="ReX 示波畫面：四條即時數據曲線"></div>
+<div><h1><span>電腦</span><span>溝通師。</span></h1>
+<p class="lead">電腦或 AI 助理怪怪的，又說不出哪裡不舒服？寫信來，我們幫你問清楚，再告訴你怎麼做。</p>
+<a class="btn" href="#ask">說說看</a></div>
+<div class="rx"><p class="t">溝通紀錄 <small>範例</small></p><dl>
+<div><dt>主人說</dt><dd>它越來越慢，我想換一台新的。</dd></div>
+<div><dt>電腦說</dt><dd>硬碟快滿了，每次開機還要同時叫醒十幾個程式。</dd></div>
+<div><dt>接下來</dt><dd><ol><li>先備份，再清出空間。</li><li>關掉用不到的開機程式。</li><li>先別急著買新的。</li></ol></dd></div>
+</dl></div>
 </div></div></header>
 <main>
-<section class="works" id="works"><div class="w">
-<h2>作品</h2>
-<article class="work rex"><div><h3>ReX</h3><p>把手機變成機車儀表。即時看引擎數據、記錄每趟騎乘，也能調校引擎。</p>
-<p>支援 aRacer RC X 系列，非官方。Android、iOS，免費開源。</p>
-<div class="links"><a href="https://xeno-hf.github.io/">下載、試玩</a><a href="https://github.com/xeno-hf/ReX">ReX 原始碼</a></div></div>
-<div class="trio"><img src="img/rex-monitor.webp" width="640" height="1315" alt="ReX 監控頁：十八格即時數據" loading="lazy"><img src="img/rex-tune.webp" width="640" height="1339" alt="ReX 調校頁：燃油調整表" loading="lazy"><img src="img/rex-advanced.webp" width="640" height="1315" alt="ReX 進階儀表" loading="lazy"></div></article>
-<article class="work xb"><div><h3>XenoBrex</h3><p>搜尋、比較、編輯引擎調校檔裡的上千張表格。</p>
-<p>支援 aRacer 調校檔，非官方。Windows、macOS、Linux、iPad，免費開源。</p>
-<div class="links"><a href="https://github.com/xeno-hf/XenoBrex">XenoBrex 原始碼</a></div></div>
-<div class="shot"><img src="img/xb.webp" width="1700" height="1080" alt="XenoBrex 電腦版：燃油調整表" loading="lazy"></div></article>
-<p class="note" style="margin-top:40px">兩套都有部分功能和平台還沒在實機測過，下載前請看說明。</p>
-<article class="work rex" style="margin-top:88px"><div><h3>HWBOT</h3><p>HentaiP 在國際電腦跑分網站的名次，截至 2026 年 12 月 28 日。</p>
-<div class="links"><a href="https://hwbot.org/users/hentaip">HWBOT 成績</a></div></div>
-<dl class="rank"><div><dt>生涯排名</dt><dd>全球前 1.7%</dd><dd class="s">228,311 人中第 3,878 名<br>台灣第 19 名</dd></div><div><dt>2026 年賽季</dt><dd>全球前 8%</dd><dd class="s">8,868 人中第 702 名<br>台灣第 7 名</dd></div></dl></article>
+<section class="talk" id="talk"><div class="w">
+<div><h2>諮詢</h2><p class="fee">NT$1,500 <small>每次處理一個問題</small></p>
+<p class="note">全程用電子郵件，不用通話。電腦、手機、AI 助理都可以問。</p></div>
+<div><ol class="steps" role="list"><li>寫信說狀況。能不能幫上忙，我們先免費回覆。</li><li>付款後，我們用信件把問題問清楚。</li><li>你會收到一份溝通紀錄：問題在哪，先做什麼，再做什麼。</li><li>7 天內有疑問，都可以繼續問。</li></ol>
+<p class="note">7 天內預約維修，諮詢費全額折抵維修費。</p></div>
 </div></section>
 <section class="sell" id="price"><div class="w cols">
 <div><h2>AI 助理</h2>
 <dl>
-<div><dt>維修／健檢</dt><dd class="p">NT$5,000 <small>一次</small></dd><dd class="d">檢查或修復 OpenClaw、Hermes。</dd></div>
+<div><dt>維修</dt><dd class="p">NT$5,000 <small>一次</small></dd><dd class="d">修復一台電腦上的 OpenClaw 或 Hermes。</dd></div>
 <div><dt>個人安裝</dt><dd class="p">NT$8,000 <small>起</small></dd><dd class="d">裝好助理，教它做一件你常做的事。</dd></div>
 <div><dt>整套工作流程</dt><dd class="p">NT$30,000 <small>起</small></dd><dd class="d">把收件、處理、交件串起來。</dd></div>
-<div><dt>每月維護</dt><dd class="p">NT$3,000 <small>起</small></dd><dd class="d">更新、換模型、處理問題。</dd></div>
+<div><dt>每月維護</dt><dd class="p">NT$3,000 <small>起／月</small></dd><dd class="d">更新、換模型、處理問題。</dd></div>
 </dl>
 <p class="terms">模型費和訂閱費由你另付給廠商。</p></div>
 <div><h2>客製開發</h2>
@@ -152,15 +156,30 @@ section{padding:64px 0}.work+.work{margin-top:72px}
 <ol role="list"><li>寫信說哪裡壞了、用什麼電腦。</li><li>我們先回覆能不能修，不能修就不收錢。</li><li>付款後，我們遠端維修。</li><li>你試過能用，才算修好。</li></ol></div>
 <div class="vow"><strong>修不好，全額退費。</strong><p>限維修。修好後 7 天內，同樣的問題再發生，我們免費處理。</p></div>
 </div></section>
+<section class="works" id="works"><div class="w">
+<h2>作品</h2>
+<article class="work rex"><div><h3>ReX</h3><p>把手機變成機車儀表。即時看引擎數據、記錄每趟騎乘，也能調校引擎。</p>
+<p>支援 aRacer RC X 系列，非官方。Android、iOS，免費開源。</p>
+<div class="links"><a href="https://xeno-hf.github.io/">下載、試玩</a><a href="https://github.com/xeno-hf/ReX">ReX 原始碼</a></div></div>
+<div class="trio"><img src="img/rex-monitor.webp" width="640" height="1315" alt="ReX 監控頁：十八格即時數據" loading="lazy"><img src="img/rex-tune.webp" width="640" height="1339" alt="ReX 調校頁：燃油調整表" loading="lazy"><img src="img/rex-cruise.webp" width="640" height="1315" alt="ReX 巡航儀表：時速、轉速、溫度與電量" loading="lazy"></div></article>
+<article class="work xb"><div><h3>XenoBrex</h3><p>搜尋、比較、編輯引擎調校檔裡的上千張表格。</p>
+<p>支援 aRacer 調校檔，非官方。Windows、macOS、Linux、iPad，免費開源。</p>
+<div class="links"><a href="https://github.com/xeno-hf/XenoBrex">XenoBrex 原始碼</a></div></div>
+<div class="shot"><img src="img/xb.webp" width="1700" height="1080" alt="XenoBrex 電腦版：燃油調整表" loading="lazy"></div></article>
+<p class="note" style="margin-top:40px">兩套都有部分功能和平台還沒在實機測過，下載前請看說明。</p>
+<article class="work rex" style="margin-top:88px"><div><h3>HWBOT</h3><p>HentaiP 在國際電腦跑分網站的名次，截至 2026 年 12 月 28 日。</p>
+<div class="links"><a href="https://hwbot.org/users/hentaip">HWBOT 成績</a></div></div>
+<dl class="rank"><div><dt>生涯排名</dt><dd>全球前 1.7%</dd><dd class="s">228,311 人中第 3,878 名<br>台灣第 19 名</dd></div><div><dt>2026 年賽季</dt><dd>全球前 8%</dd><dd class="s">8,868 人中第 702 名<br>台灣第 7 名</dd></div></dl></article>
+</div></section>
 <section id="ask"><div class="w ask">
-<div><h2>來信詢價</h2><p class="note">我們會先回覆能不能做、預估費用。</p></div>
+<div><h2>說給我們聽</h2><p class="note">我們先回覆能不能幫、大概多少錢。</p></div>
 <div><ol>
-<li>想做什麼，或遇到什麼問題？</li>
+<li>哪裡怪怪的，或想做什麼？</li>
 <li>你用什麼電腦或手機？</li>
-<li>希望什麼時候完成？</li>
+<li>之前試過什麼？</li>
 </ol>
 <p class="note">請勿寄送密碼或金鑰。</p>
-<p class="go"><a class="btn" href="mailto:balorlab.tw@gmail.com?subject=%E8%A9%A2%E5%83%B9&amp;body=1.%20%E6%83%B3%E5%81%9A%E4%BB%80%E9%BA%BC%EF%BC%8C%E6%88%96%E9%81%87%E5%88%B0%E4%BB%80%E9%BA%BC%E5%95%8F%E9%A1%8C%EF%BC%9F%0D%0A%0D%0A2.%20%E4%BD%A0%E7%94%A8%E4%BB%80%E9%BA%BC%E9%9B%BB%E8%85%A6%E6%88%96%E6%89%8B%E6%A9%9F%EF%BC%9F%0D%0A%0D%0A3.%20%E5%B8%8C%E6%9C%9B%E4%BB%80%E9%BA%BC%E6%99%82%E5%80%99%E5%AE%8C%E6%88%90%EF%BC%9F%0D%0A%0D%0A">寫信詢價</a></p>
+<p class="go"><a class="btn" href="mailto:balorlab.tw@gmail.com?subject=%E8%AB%AE%E8%A9%A2&amp;body=1.%20%E5%93%AA%E8%A3%A1%E6%80%AA%E6%80%AA%E7%9A%84%EF%BC%8C%E6%88%96%E6%83%B3%E5%81%9A%E4%BB%80%E9%BA%BC%EF%BC%9F%0D%0A%0D%0A2.%20%E4%BD%A0%E7%94%A8%E4%BB%80%E9%BA%BC%E9%9B%BB%E8%85%A6%E6%88%96%E6%89%8B%E6%A9%9F%EF%BC%9F%0D%0A%0D%0A3.%20%E4%B9%8B%E5%89%8D%E8%A9%A6%E9%81%8E%E4%BB%80%E9%BA%BC%EF%BC%9F%0D%0A%0D%0A">寫信</a></p>
 <p class="note"><a class="addr" href="mailto:balorlab.tw@gmail.com">balorlab.tw@gmail.com</a></p></div>
 </div></section>
 </main>
