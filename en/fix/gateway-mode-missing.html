@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenClaw won't start: existing config is missing gateway.mode | Balor Lab</title>
+<meta name="description" content="How to fix “Gateway start blocked: existing config is missing gateway.mode” in OpenClaw without losing the rest of your settings.">
+<meta name="theme-color" content="#0a2f35">
+<link rel="canonical" href="https://balor-lab.github.io/en/fix/gateway-mode-missing.html">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://balor-lab.github.io/fix/gateway-mode-missing.html"><link rel="alternate" hreflang="en" href="https://balor-lab.github.io/en/fix/gateway-mode-missing.html"><link rel="alternate" hreflang="x-default" href="https://balor-lab.github.io/en/fix/gateway-mode-missing.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://balor-lab.github.io/en/fix/gateway-mode-missing.html">
+<meta property="og:title" content="OpenClaw won't start: existing config is missing gateway.mode | Balor Lab">
+<meta property="og:description" content="How to fix “Gateway start blocked: existing config is missing gateway.mode” in OpenClaw without losing the rest of your settings.">
+<meta property="og:image" content="https://balor-lab.github.io/img/og-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a2f35'/%3E%3Cpath d='M10 7h8a5 5 0 0 1 2 9.5a5 5 0 0 1-2 9.5h-8zM14 11v4h4a2 2 0 0 0 0-4zM14 18v4h4a2 2 0 0 0 0-4z' fill='%23eab54d'/%3E%3C/svg%3E">
+<link rel="preload" href="../../font/balor-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fix/fix.css">
+</head>
+<body>
+<header><div class="w">
+<nav aria-label="Main"><a class="sign" href="/en/">Balor Lab</a>
+<div><a href="/en/#talk">Consultation</a><a href="/en/#price">Services</a><a href="/en/#works">Work</a><a href="/en/fix/">Fixes</a><a href="/en/#ask">Contact</a><a href="/fix/gateway-mode-missing.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文</a></div></nav>
+<div class="top"><h1>OpenClaw won't start: existing config is missing gateway.mode</h1><p>For OpenClaw 2026.12.16 and 2026.12.22. Checked December 29, 2026.</p></div>
+</div></header>
+<main><div class="w">
+<article>
+<pre class="msg">Gateway start blocked: existing config is missing gateway.mode. Treat this as suspicious or clobbered config. Re-run `openclaw onboard --mode local` or `openclaw setup`, set gateway.mode=local manually, or pass --allow-unconfigured.</pre>
+<p class="warn">First, check your <code>openclaw.json</code> file. If it was overwritten, setting <code>gateway.mode</code> won't bring back your token or other settings.</p>
+
+<h2>1. Back up the config</h2>
+<p>Find your config file:</p>
+<pre>openclaw config file</pre>
+<p>The commands below use the default location, <code>~/.openclaw/openclaw.json</code>. If yours is different, change the paths.</p>
+<p>macOS and Linux:</p>
+<pre>mkdir ~/openclaw-before-fix && cp ~/.openclaw/openclaw.json* ~/openclaw-before-fix/</pre>
+<p>Windows PowerShell:</p>
+<pre>&amp; {
+  New-Item -ItemType Directory "$HOME\openclaw-before-fix" -ErrorAction Stop
+  Copy-Item "$HOME\.openclaw\openclaw.json*" "$HOME\openclaw-before-fix" -ErrorAction Stop
+}</pre>
+<p>If the folder already exists, pick another name, run it again, and use that name in the restore commands below. Make sure the files are in the backup folder before you go on.</p>
+<p>Don't share your config or backups. They may contain tokens and keys.</p>
+
+<h2>2. Check your settings</h2>
+<p>Open <code>openclaw.json</code> and check that the token, models, chat channels and workspace you set up are still there.</p>
+<p>If you find <code>openclaw.json.last-good</code> in the same folder, compare the two files. OpenClaw saved that backup after a successful start.</p>
+
+<h2>3. Repair the config</h2>
+<h3>Only gateway.mode is missing</h3>
+<pre>openclaw config set gateway.mode local</pre>
+<h3>Other settings are missing too</h3>
+<p>Skip the command above and run this one to restore them. It can change other settings as well, so finish step 1 first.</p>
+<pre>openclaw doctor --fix</pre>
+<p>Open the config again when it finishes. Check it even if you see <code>Config auto-restored</code>, because the restored copy may be an older one.</p>
+<p>If settings are still missing, open the backup folder from step 1. Look through files such as <code>openclaw.json.last-good</code>, <code>openclaw.json.bak</code> and <code>openclaw.json.bak.1</code> for a complete one.</p>
+<p>Stop the Gateway first. If it won't stop, don't copy anything yet:</p>
+<pre>openclaw gateway stop</pre>
+<p>Then copy the file back. This example uses <code>last-good</code>.</p>
+<p>macOS and Linux:</p>
+<pre>cp ~/openclaw-before-fix/openclaw.json.last-good ~/.openclaw/openclaw.json</pre>
+<p>Windows PowerShell:</p>
+<pre>Copy-Item "$HOME\openclaw-before-fix\openclaw.json.last-good" "$HOME\.openclaw\openclaw.json"</pre>
+<p>Open the config again and make sure your token, other settings and <code>gateway.mode</code> are there. Then check the format:</p>
+<pre>openclaw config validate</pre>
+<p>Only if none of the backups work, set up OpenClaw again:</p>
+<pre>openclaw onboard --mode local</pre>
+
+<h2>4. Restart the Gateway</h2>
+<pre>openclaw gateway restart
+openclaw gateway status</pre>
+<p>Look for <code>Runtime: running</code> and <code>Connectivity check: ok</code>. They mean the Gateway is running and accepts connections.</p>
+<p>If you start the Gateway yourself in a terminal instead of as a background service, use <code>openclaw gateway run</code>.</p>
+
+<h2>Other error messages</h2>
+<h3><code>Missing config.</code></h3>
+<p>The whole file is gone. Find a complete backup and copy it back as in step 3. Set OpenClaw up again only if there is none.</p>
+<h3><code>set gateway.mode=local (current: remote)</code></h3>
+<p>This computer is set to use a Gateway on another machine. If that is what you want, leave the setting alone and check the other machine. Change it to <code>local</code> only if the Gateway should run here.</p>
+
+<h2>Docker</h2>
+<p>Back up the config and make sure only <code>gateway.mode</code> is missing. Then run these in the folder with your <code>docker-compose.yml</code>:</p>
+<pre>docker compose run --rm --no-deps --entrypoint node openclaw-gateway dist/index.js config set gateway.mode local
+docker compose up -d openclaw-gateway</pre>
+
+<h2>What doesn't mean it's fixed</h2>
+<ul>
+<li><code>openclaw config validate</code> says <code>Config valid</code>. Both versions we tested say that even when <code>gateway.mode</code> is missing.</li>
+<li>The Gateway starts with <code>--allow-unconfigured</code>. That only skips the check and leaves the config as it was.</li>
+</ul>
+
+<h2>What we tested</h2>
+<p>On December 29, 2026, we reproduced this error on Linux with OpenClaw 2026.12.16 and 2026.12.22 and tried the restore and repair commands in step 3. We did not test stopping or restarting the background service, running setup again, macOS, Windows or Docker.</p>
+<p>Official docs: <a href="https://docs.openclaw.ai/gateway/troubleshooting/gateway-service-and-process">Gateway service not running</a>, <a href="https://docs.openclaw.ai/gateway/configuration">Configuration</a>, <a href="https://docs.openclaw.ai/install/docker">Docker</a></p>
+
+<p class="end">Still stuck? <a href="mailto:balorlab.tw@gmail.com?subject=Consultation%3A%20gateway.mode">Email us</a> and we'll tell you for free whether we can help. A consultation is US$60.</p>
+</article>
+</div></main>
+<footer><div class="w"><span>Balor Lab</span><span>Developer: <a href="https://github.com/HentaiP">HentaiP</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenClaw 起不來：existing config is missing gateway.mode｜Balor Lab</title>
+<meta name="description" content="OpenClaw 缺少 gateway.mode，Gateway 無法啟動。先檢查設定檔，再還原或補上設定。">
+<meta name="theme-color" content="#0a2f35">
+<link rel="canonical" href="https://balor-lab.github.io/fix/gateway-mode-missing.html">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://balor-lab.github.io/fix/gateway-mode-missing.html"><link rel="alternate" hreflang="en" href="https://balor-lab.github.io/en/fix/gateway-mode-missing.html"><link rel="alternate" hreflang="x-default" href="https://balor-lab.github.io/en/fix/gateway-mode-missing.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://balor-lab.github.io/fix/gateway-mode-missing.html">
+<meta property="og:title" content="OpenClaw 起不來：existing config is missing gateway.mode｜Balor Lab">
+<meta property="og:description" content="OpenClaw 缺少 gateway.mode，Gateway 無法啟動。先檢查設定檔，再還原或補上設定。">
+<meta property="og:image" content="https://balor-lab.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a2f35'/%3E%3Cpath d='M10 7h8a5 5 0 0 1 2 9.5a5 5 0 0 1-2 9.5h-8zM14 11v4h4a2 2 0 0 0 0-4zM14 18v4h4a2 2 0 0 0 0-4z' fill='%23eab54d'/%3E%3C/svg%3E">
+<link rel="preload" href="../font/balor-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fix/fix.css">
+</head>
+<body>
+<header><div class="w">
+<nav aria-label="主選單"><a class="sign" href="/">Balor Lab<small>巴洛爾研究所</small></a>
+<div><a href="/#talk">諮詢</a><a href="/#price">服務</a><a href="/#works">作品</a><a href="/fix/">維修文章</a><a href="/#ask">聯絡</a><a href="/en/fix/gateway-mode-missing.html" hreflang="en" lang="en">English</a></div></nav>
+<div class="top"><h1>OpenClaw <span>起不來：</span>existing config is missing gateway.mode</h1><p>適用 OpenClaw 2026.12.16、2026.12.22。查證日期：2026 年 12 月 29 日。</p></div>
+</div></header>
+<main><div class="w">
+<article>
+<pre class="msg">Gateway start blocked: existing config is missing gateway.mode. Treat this as suspicious or clobbered config. Re-run `openclaw onboard --mode local` or `openclaw setup`, set gateway.mode=local manually, or pass --allow-unconfigured.</pre>
+<p class="warn">先檢查設定檔 <code>openclaw.json</code>。如果它被覆寫過，只補 <code>gateway.mode</code>，救不回原本的 token 和其他設定。</p>
+
+<h2>1. 備份設定檔</h2>
+<p>先查設定檔在哪裡：</p>
+<pre>openclaw config file</pre>
+<p>下面的指令用預設位置 <code>~/.openclaw/openclaw.json</code>。你的位置不同，就把路徑換掉。</p>
+<p>macOS、Linux：</p>
+<pre>mkdir ~/openclaw-before-fix && cp ~/.openclaw/openclaw.json* ~/openclaw-before-fix/</pre>
+<p>Windows PowerShell：</p>
+<pre>&amp; {
+  New-Item -ItemType Directory "$HOME\openclaw-before-fix" -ErrorAction Stop
+  Copy-Item "$HOME\.openclaw\openclaw.json*" "$HOME\openclaw-before-fix" -ErrorAction Stop
+}</pre>
+<p>出現「已存在」或 <code>File exists</code>，就換個資料夾名稱重做，後面還原的指令也要跟著換。確認備份資料夾裡有檔案，再往下做。</p>
+<p>設定檔和備份裡可能有 token 和金鑰，不要傳給別人。</p>
+
+<h2>2. 檢查設定</h2>
+<p>打開 <code>openclaw.json</code>，看你設過的 token、模型、聊天頻道和工作資料夾（workspace）還在不在。</p>
+<p>同一個資料夾裡如果有 <code>openclaw.json.last-good</code>，就打開來比對。那是 Gateway 之前正常啟動時留下的備份。</p>
+
+<h2>3. 修復</h2>
+<h3>只少 gateway.mode</h3>
+<pre>openclaw config set gateway.mode local</pre>
+<h3>還少了其他設定</h3>
+<p>不要執行上面那行，改用這行還原。它也可能更動其他設定，請先做完第 1 步。</p>
+<pre>openclaw doctor --fix</pre>
+<p>做完再打開設定檔看一次。看到 <code>Config auto-restored</code> 也要檢查，還原的可能是比較舊的版本。</p>
+<p>還是少，就到第 1 步的備份資料夾，打開 <code>openclaw.json.last-good</code>、<code>openclaw.json.bak</code>、<code>openclaw.json.bak.1</code> 這些檔案，找內容完整的那份。</p>
+<p>先停止 Gateway。停止失敗，就不要往下複製：</p>
+<pre>openclaw gateway stop</pre>
+<p>再複製回去。這裡以 <code>last-good</code> 為例。</p>
+<p>macOS、Linux：</p>
+<pre>cp ~/openclaw-before-fix/openclaw.json.last-good ~/.openclaw/openclaw.json</pre>
+<p>Windows PowerShell：</p>
+<pre>Copy-Item "$HOME\openclaw-before-fix\openclaw.json.last-good" "$HOME\.openclaw\openclaw.json"</pre>
+<p>再打開設定檔，確認 token、其他設定和 <code>gateway.mode</code> 都在，然後檢查格式：</p>
+<pre>openclaw config validate</pre>
+<p>每份備份都不能用，才重新設定：</p>
+<pre>openclaw onboard --mode local</pre>
+
+<h2>4. 重新啟動</h2>
+<pre>openclaw gateway restart
+openclaw gateway status</pre>
+<p>看到 <code>Runtime: running</code> 和 <code>Connectivity check: ok</code>，代表 Gateway 已經啟動，可以連線。</p>
+<p>平常是自己在終端機啟動，沒有裝成背景服務的，改用 <code>openclaw gateway run</code>。</p>
+
+<h2>其他錯誤訊息</h2>
+<h3><code>Missing config.</code></h3>
+<p>整個設定檔不見了。先照第 3 步，從備份找內容完整的那份複製回去。都沒有，才重新設定。</p>
+<h3><code>set gateway.mode=local (current: remote)</code></h3>
+<p>這台電腦設成連到別台的 Gateway。Gateway 本來就在別台，就不要改，去檢查那一台。確定要在這台執行，才改成 <code>local</code>。</p>
+
+<h2>Docker</h2>
+<p>先備份，確認只少 <code>gateway.mode</code>，再到 <code>docker-compose.yml</code> 所在的資料夾執行：</p>
+<pre>docker compose run --rm --no-deps --entrypoint node openclaw-gateway dist/index.js config set gateway.mode local
+docker compose up -d openclaw-gateway</pre>
+
+<h2>這兩種情況都不代表修好了</h2>
+<ul>
+<li><code>openclaw config validate</code> 顯示 <code>Config valid</code>。我們測試的兩個版本，少了 <code>gateway.mode</code> 也會這樣顯示。</li>
+<li>加上 <code>--allow-unconfigured</code> 後能啟動。它只是略過檢查，不會修改設定檔。</li>
+</ul>
+
+<h2>查證</h2>
+<p>2026 年 12 月 29 日，在 Linux 上用 OpenClaw 2026.12.16 和 2026.12.22 重現這個錯誤，並試過第 3 步的還原和修復。停止或重新啟動背景服務、重新設定、macOS、Windows 和 Docker 沒有實測。</p>
+<p>官方文件：<a href="https://docs.openclaw.ai/gateway/troubleshooting/gateway-service-and-process">Gateway 無法執行</a>、<a href="https://docs.openclaw.ai/gateway/configuration">設定檔</a>、<a href="https://docs.openclaw.ai/install/docker">Docker</a></p>
+
+<p class="end">還是起不來？<a href="mailto:balorlab.tw@gmail.com?subject=%E8%AB%AE%E8%A9%A2%EF%BC%9Agateway.mode">寫信給我們</a>，先免費回覆能不能幫。諮詢一次 NT$1,500。</p>
+</article>
+</div></main>
+<footer><div class="w"><span>Balor Lab 巴洛爾研究所</span><span>開發者 <a href="https://github.com/HentaiP">HentaiP</a></span></div></footer>
+</body>
+</html>

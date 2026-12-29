@@ -109,13 +109,18 @@ section{padding:64px 0}.work+.work{margin-top:72px}
 .rx{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{transform:translateY(50px)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.fixes ul{list-style:none;padding:0;margin:26px 0 22px}
+.fixes li{border-top:1px solid var(--line);padding:0}.fixes li:last-child{border-bottom:1px solid var(--line)}
+.fixes li a{display:block;padding:18px 0;font-size:19px;font-weight:700;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}
+.fixes li a:hover{text-decoration:underline;text-underline-offset:5px}
+.fixes{border-top:1px solid var(--line)}
 #ask{border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <header class="hero"><div class="w">
 <nav aria-label="Main"><a class="sign" href="/en/">Balor Lab</a>
-<div><a href="#talk">Consultation</a><a href="#price">Services</a><a href="#works">Work</a><a href="#ask">Contact</a><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文</a></div></nav>
+<div><a href="#talk">Consultation</a><a href="#price">Services</a><a href="#works">Work</a><a href="#fix">Fixes</a><a href="#ask">Contact</a><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文</a></div></nav>
 <div class="stage">
 <div><h1><span>The computer</span> <span>whisperer.</span></h1>
 <p class="lead">Is your computer or AI assistant acting up? It can't say what's wrong. We find out and tell you what to do.</p>
@@ -171,6 +176,13 @@ section{padding:64px 0}.work+.work{margin-top:72px}
 <article class="work rex" style="margin-top:88px"><div><h3>HWBOT</h3><p>HentaiP's PC benchmark rankings on HWBOT as of December 28, 2026.</p>
 <div class="links"><a href="https://hwbot.org/users/hentaip">HWBOT profile</a></div></div>
 <dl class="rank"><div><dt>Career</dt><dd>Top 1.7% worldwide</dd><dd class="s">#3,878 of 228,311<br>#19 in Taiwan</dd></div><div><dt>2026 season</dt><dd>Top 8% worldwide</dd><dd class="s">#702 of 8,868<br>#7 in Taiwan</dd></div></dl></article>
+</div></section>
+<section class="fixes" id="fix"><div class="w">
+<h2>Fix it yourself</h2>
+<ul role="list">
+<li><a href="/en/fix/gateway-mode-missing.html">OpenClaw won't start: existing config is missing gateway.mode</a></li>
+</ul>
+<div class="links"><a href="/en/fix/">All fixes</a></div>
 </div></section>
 <section id="ask"><div class="w ask">
 <div><h2>Tell us about it</h2><p class="note">We're based in Taiwan (UTC+8) and work by email in English or Chinese. We'll first tell you whether we can help and give you a rough estimate.</p></div>
