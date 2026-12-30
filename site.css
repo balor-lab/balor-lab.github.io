@@ -104,3 +104,26 @@ section{padding:68px 0}
 }
 @media(max-width:480px){.steps,.rank{grid-template-columns:1fr}.note{padding:24px}.say a{display:block;margin:6px 0 0}nav div{gap:0 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.sayp h1{font-size:clamp(40px,6.4vw,82px)}
+.askit{padding:44px 0 72px;max-width:860px}
+.askit .lead{margin:18px 0 28px}
+.askit label{display:block;font-weight:700;margin-bottom:8px}
+.askit textarea{display:block;width:100%;padding:18px 20px;border:0;border-radius:4px 22px 22px 22px;background:#fff;color:var(--ink);font:17px/1.6 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;resize:vertical}
+.askit textarea::placeholder{color:#6d72a0}
+.askit textarea:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px 22px 22px 22px}
+.priv{font-size:15px;color:var(--mist);margin-top:10px}
+#o li{margin-top:30px}
+#o>li>code{display:block;color:var(--mist);font:15px/1.6 ui-monospace,Consolas,Menlo,monospace;margin-bottom:4px}
+.askit .say{color:#fff;font-size:clamp(28px,4.2vw,46px);margin-bottom:10px}
+#m{margin-top:30px}#m .btn{margin-top:18px}
+.askit p a:not(.btn),.sayp .last a{text-decoration-color:var(--pink)}
+.sayp .told h3{font-size:28px;margin-top:56px}
+.sayp .told ul{margin-top:20px}
+.sayp .told .say{font-size:clamp(22px,2.4vw,28px)}
+.sayp .told .say+p{margin-top:4px;color:var(--soft)}
+.sayp .told p code,.sayp .askit p code{font-size:.92em;background:#e8e9fb;color:var(--ink);padding:1px 6px;border-radius:4px}
+.sayp .say a{margin-left:0}
+.sayp li:target{background:#e8e9fb;box-shadow:0 0 0 14px #e8e9fb}
+.sayp .last p{margin-top:14px}
+.more{margin-top:32px}.btn.dark{background:var(--blue);color:#fff}.btn.dark:hover{background:var(--navy)}

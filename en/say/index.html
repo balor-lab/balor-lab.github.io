@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is my computer saying? Error messages in plain words | Balor Lab</title>
+<meta name="description" content="Paste an error message. Get it in plain words, plus what to do first. Free, no sign-up.">
+<meta name="theme-color" content="#3f52ba">
+<link rel="canonical" href="https://balor-lab.github.io/en/say/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://balor-lab.github.io/say/"><link rel="alternate" hreflang="en" href="https://balor-lab.github.io/en/say/"><link rel="alternate" hreflang="x-default" href="https://balor-lab.github.io/en/say/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://balor-lab.github.io/en/say/">
+<meta property="og:title" content="What is my computer saying?">
+<meta property="og:description" content="Paste an error message. Get it in plain words, plus what to do first. Free, no sign-up.">
+<meta property="og:image" content="https://balor-lab.github.io/img/say-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233f52ba'/%3E%3Cpath d='M10 7h8a5 5 0 0 1 2 9.5a5 5 0 0 1-2 9.5h-8zM14 11v4h4a2 2 0 0 0 0-4zM14 18v4h4a2 2 0 0 0 0-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="/font/balor-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="sayp">
+<header class="hero"><div class="w">
+<nav aria-label="Main"><a class="sign" href="/en/">Balor Lab</a>
+<div><a href="/en/#talk">Consultation</a><a href="/en/#price">Services</a><a href="/en/#works">Work</a><a href="/en/fix/">Fixes</a><a href="/en/#ask">Contact</a><a href="/say/" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文</a></div></nav>
+<div class="askit"><h1>What is my computer saying?</h1>
+<p class="lead">Paste an error message you don't understand. We'll put it in plain words.</p>
+<label for="q">Error message</label>
+<textarea id="q" rows="3" placeholder="No space left on device" spellcheck="false" autocomplete="off"></textarea>
+<p class="priv">Checked in your browser. It only leaves if you choose to email it.</p>
+<div aria-live="polite"><ul id="o" role="list"></ul>
+<div id="m" data-s="What does this mean?" hidden><p class="say">I haven't heard that one.</p><p>Send it to us and we'll tell you for free whether we can help. Remove any passwords or keys first.</p><a class="btn" href="mailto:balorlab.tw@gmail.com">Send us this message</a></div></div>
+</div></div></header>
+<main>
+<section class="told"><div class="w"><h2>Things they often say</h2>
+<h3>AI assistants</h3>
+<ul role="list">
+<li id="gateway-mode" data-re="missing gateway\.mode"><code>existing config is missing gateway.mode</code><div><p class="say">My settings don't say which mode to use, so I'd rather not start.</p><p>Check whether your config was overwritten first. <a href="/en/fix/gateway-mode-missing.html">Fix it step by step</a></p></div></li>
+<li id="mode-remote" data-re="gateway\.mode=local \(current: remote\)"><code>set gateway.mode=local (current: remote)</code><div><p class="say">You told me to use another machine, not to open here.</p><p>OpenClaw: this computer is set to use a Gateway elsewhere. If that's intended, check that machine. Only change it to <code>local</code> if the Gateway should run here.</p></div></li>
+<li id="pairing" data-re="pairing[ _-]?(is )?(required|request)"><code>pairing required</code><div><p class="say">I don't know you yet. Someone has to vouch for you.</p><p>OpenClaw: for Telegram messages, find the code with <code>openclaw pairing list telegram</code>, then run <code>openclaw pairing approve telegram CODE</code>. For a browser or phone, use <code>openclaw devices list</code> and <code>openclaw devices approve ID</code>. Only approve what you recognize.</p></div></li>
+<li id="token-mismatch" data-re="auth_token_mismatch|gateway token mismatch|unauthorized: (gateway )?token mismatch"><code>AUTH_TOKEN_MISMATCH</code><div><p class="say">Your key isn't the one I have on file.</p><p>OpenClaw: the token you used differs from the one the Gateway expects, often after a token change. Paste the current token and reconnect.</p></div></li>
+<li id="without-auth" data-re="refusing to bind.*without auth"><code>refusing to bind gateway ... without auth</code><div><p class="say">You want the door open to everyone, but there's no lock.</p><p>OpenClaw: set a token or password before other machines can reach the Gateway. If only this computer uses it, keep it on loopback.</p></div></li>
+<li id="invalid-config" data-re="invalid config|config (validation|reload).*(fail|skip|invalid)|unrecognized key"><code>Invalid config</code><div><p class="say">Part of my settings makes no sense to me, so I won't follow it.</p><p>Back up the config first. In OpenClaw, <code>openclaw config validate</code> points to the problem.</p></div></li>
+<li id="context-length" data-re="context[ _-]?(length|window).*(exceed|limit|too)|exceed\w* the context|context overflow|maximum context|prompt is too long"><code>context length exceeded</code><div><p class="say">That's too much at once. It won't fit on my desk.</p><p>Start a new conversation, or split the file into smaller parts.</p></div></li>
+<li id="quota" data-re="insufficient[ _-]?(quota|balance|credit)|exceeded your current quota|credit balance is too low"><code>insufficient_quota</code><div><p class="say">The account has run out of credit.</p><p>Check your balance and usage limit on the provider's site. Chat subscriptions and API usage are often billed separately.</p></div></li>
+<li id="rate-limit" data-re="(^|http(/[\d.]+)?|status( code)?|error|code)[\s:=(]*429\b|rate[ _-]?limit(ed|[ _-]?(error|exceeded|reached))|too many requests"><code>429 Too Many Requests</code><div><p class="say">You're asking too fast. Give me a minute.</p><p>Wait a few minutes. If it keeps happening, check your usage limit and look for something retrying in the background.</p></div></li>
+<li id="api-key" data-re="(^|http(/[\d.]+)?|status( code)?|error|code)[\s:=(]*401\b(?!.*mismatch)|invalid[ _-]?(x-)?api[ _-]?key|incorrect api key|\bunauthorized\b(?!.*mismatch)"><code>401 Unauthorized</code><div><p class="say">This key doesn't open the door.</p><p>The key or login may have expired, or was pasted wrong. Sign in again or create a new key.</p></div></li>
+</ul>
+<h3>Windows and hardware</h3>
+<ul role="list">
+<li id="smart" data-re="s\.?m\.?a\.?r\.?t\.? status:? bad\b|self-assessment test result: failed|smart failure predicted|hard (disk|drive) failure is imminent"><code>SMART Status Bad</code><div><p class="say">The drive says it doesn't have long.</p><p>Back up now, most important files first. Then replace the drive.</p></div></li>
+<li id="critical-process" data-re="critical[ _]process[ _]died|(stop ?code|bug ?check|停止代碼|blue ?screen)[^\n]{0,20}0x0*ef\b"><code>CRITICAL_PROCESS_DIED</code><div><p class="say">A program I can't live without just collapsed, so I had to restart.</p><p>Once can be bad luck. If it repeats, undo the last driver or update you installed.</p></div></li>
+<li id="irql" data-re="irql[ _]not[ _]less|(stop ?code|bug ?check|停止代碼|blue ?screen)[^\n]{0,20}0x0*(d1|a)\b"><code>DRIVER_IRQL_NOT_LESS_OR_EQUAL</code><div><p class="say">A driver touched something it shouldn't have, so I stopped.</p><p>Look for a <code>.sys</code> file name on the blue screen. That's usually the driver to update or roll back.</p></div></li>
+<li id="memory-management" data-re="(?&lt;!video[ _])memory[ _]management(?![ _]internal)|(stop ?code|bug ?check|停止代碼|blue ?screen)[^\n]{0,20}0x0*1a\b"><code>MEMORY_MANAGEMENT</code><div><p class="say">My memories don't add up.</p><p>If your RAM is overclocked, go back to default settings, then run Windows Memory Diagnostic.</p></div></li>
+<li id="whea" data-re="whea[ _]uncorrectable|(stop ?code|bug ?check|停止代碼|blue ?screen)[^\n]{0,20}0x0*124\b"><code>WHEA_UNCORRECTABLE_ERROR</code><div><p class="say">One of my parts says it can't take it anymore.</p><p>Undo any overclock or undervolt and check temperatures. If it continues, some hardware may be failing.</p></div></li>
+<li id="boot-device" data-re="inaccessible[ _]boot[ _]device|(stop ?code|bug ?check|停止代碼|blue ?screen)[^\n]{0,20}0x0*7b\b"><code>INACCESSIBLE_BOOT_DEVICE</code><div><p class="say">I can't find the drive I live on.</p><p>If you just changed the storage mode in the BIOS, change it back. Don't reinstall yet. Your files are usually still there.</p></div></li>
+<li id="no-boot" data-re="no boot(able)? (device|disk)|boot device not found|reboot and select proper boot|operating system not found"><code>No bootable device</code><div><p class="say">I'm awake, but there's nothing to start from.</p><p>Unplug USB drives and try again. If that fails, check whether the BIOS can see your drive.</p></div></li>
+<li id="vcruntime" data-re="(vcruntime|msvcp)\d+(_\d)?\.dll[^\n]*(not found|missing|找不到|遺失)|找不到 ?(vcruntime|msvcp)"><code>VCRUNTIME140.dll was not found</code><div><p class="say">One part is missing, so this program won't start.</p><p>Install the Visual C++ Redistributable from Microsoft: x86 for 32-bit programs, x64 for 64-bit ones. Don't download a single DLL from other sites.</p></div></li>
+<li id="c000007b" data-re="0xc000007b"><code>0xc000007b</code><div><p class="say">One of the parts doesn't fit.</p><p>32-bit and 64-bit parts may be mixed, or a file is damaged. Reinstall the program, then the Visual C++ Redistributable.</p></div></li>
+<li id="access-denied" data-re="0x80070005|access is denied|存取被拒"><code>0x80070005 Access is denied</code><div><p class="say">I'm not allowed in here.</p><p>Close any program using that file. For an installer you trust, right-click it and run as administrator.</p></div></li>
+</ul>
+<h3>Browsing</h3>
+<ul role="list">
+<li id="nxdomain" data-re="nxdomain|err_name_not_resolved|could not resolve host|getaddrinfo enotfound|name or service not known"><code>DNS_PROBE_FINISHED_NXDOMAIN</code><div><p class="say">That address isn't in my phone book.</p><p>Check the address for typos. If it opens on mobile data, the problem is your network or DNS.</p></div></li>
+<li id="refused" data-re="connection[ _]refused|econnrefused"><code>Connection refused</code><div><p class="say">I found the door, but nobody's home.</p><p>The machine is there, but the program isn't running or uses another port. Check that it's running first.</p></div></li>
+<li id="timeout" data-re="(connection|operation|request)[ _]time(d[ _])?out|etimedout|err_timed_out"><code>Connection timed out</code><div><p class="say">I knocked for a long time. No answer.</p><p>The other side may be off, or a firewall is in the way. If other sites fail too, restart your router.</p></div></li>
+<li id="cert" data-re="err_cert|certificate[ _](has[ _]expired|verify[ _]failed)|cert_has_expired|憑證.*(過期|到期|無效)"><code>NET::ERR_CERT_DATE_INVALID</code><div><p class="say">Its ID doesn't look right. Don't give it your password yet.</p><p>Check your computer's date first. If that's correct, the site's certificate is the problem. Don't sign in or pay.</p></div></li>
+<li id="502" data-re="(^|http(/[\d.]+)?|status( code)?|error|code)[\s:=(]*502\b|bad gateway"><code>502 Bad Gateway</code><div><p class="say">The back office answered, but I couldn't make sense of it.</p><p>On someone else's site, try again later. On your own, check the app behind the proxy.</p></div></li>
+<li id="504" data-re="(^|http(/[\d.]+)?|status( code)?|error|code)[\s:=(]*504\b|gateway time-?out"><code>504 Gateway Timeout</code><div><p class="say">I waited for the back office until closing time.</p><p>On someone else's site, try again later. On your own, see whether the app behind the proxy is slow or stuck.</p></div></li>
+<li id="503" data-re="(^|http(/[\d.]+)?|status( code)?|error|code)[\s:=(]*503\b|service unavailable|overloaded"><code>503 Service Unavailable</code><div><p class="say">I'm swamped, or on a break.</p><p>Try again in a few minutes. It's usually not your fault.</p></div></li>
+<li id="403" data-re="(^|http(/[\d.]+)?|status( code)?|error|code)[\s:=(]*403\b|forbidden"><code>403 Forbidden</code><div><p class="say">I know what you want, but I can't give it to you.</p><p>Check that your account has access. Some sites block VPNs, and some company sites require one.</p></div></li>
+<li id="404" data-re="(^|http(/[\d.]+)?|status( code)?|error|code)[\s:=(]*404\b"><code>404 Not Found</code><div><p class="say">I looked. What you want isn't here.</p><p>The address may be wrong, or the page has moved. Start again from the home page.</p></div></li>
+</ul>
+<h3>Linux and coding</h3>
+<ul role="list">
+<li id="watchers" data-re="limit for number of file watchers|(inotify|max_user_watches)[^\n]*(limit|no space)|limit[^\n]*inotify"><code>System limit for number of file watchers reached</code><div><p class="say">You want me to watch too many files at once.</p><p>Linux: close some open projects, or raise <code>fs.inotify.max_user_watches</code>. Your disk isn't full.</p></div></li>
+<li id="cuda-oom" data-re="(cuda|hip|gpu|vram|mps)[^\n]{0,30}out of memory"><code>CUDA out of memory</code><div><p class="say">The graphics card's desk is too small for this.</p><p>Close other programs using the GPU, try a smaller or quantized model, or lower the batch or context size.</p></div></li>
+<li id="no-space" data-re="no space left|enospc|not enough (disk )?space|磁碟空間不足"><code>No space left on device</code><div><p class="say">I'm full. I can't write another word.</p><p>On Linux or macOS, <code>df -h</code> shows what's full. If there seems to be room, check <code>df -i</code> too.</p></div></li>
+<li id="oom" data-re="out of memory|oom[- ]?kill|heap out of memory"><code>Out of memory: Killed process</code><div><p class="say">I ran out of memory, so I had to ask one program to leave.</p><p>Close memory-hungry programs. If the same one keeps getting killed, give it more memory or less work at a time.</p></div></li>
+<li id="cannot-allocate" data-re="cannot allocate memory|enomem"><code>Cannot allocate memory</code><div><p class="say">You asked for more room than I have right now.</p><p>Close a few memory-hungry programs and try again, or give it less work at a time.</p></div></li>
+<li id="publickey" data-re="permission denied \(.*publickey"><code>Permission denied (publickey)</code><div><p class="say">I don't recognize any of your keys.</p><p>Check the user name and key, and that the public key was added on the other side. <code>ssh -v</code> shows which keys it tried.</p></div></li>
+<li id="hostkey" data-re="host key verification failed|remote host identification has changed"><code>Host key verification failed</code><div><p class="say">I can't be sure this is the machine you want.</p><p>Don't connect yet. Confirm the fingerprint with whoever runs that machine. First visit: accept it if it matches. If the fingerprint really changed, clear the old one with <code>ssh-keygen -R hostname</code> after confirming.</p></div></li>
+<li id="permission" data-re="permission denied(?! \(.*publickey)|eacces|operation not permitted|eperm"><code>Permission denied</code><div><p class="say">I'm not allowed to touch this.</p><p>For a file, see who owns it with <code>ls -l</code>. Don't set everything to 777. That's removing the door. For a database, check the account's rights.</p></div></li>
+<li id="in-use" data-re="address already in use|eaddrinuse|port \d+ is already"><code>Address already in use</code><div><p class="say">Someone is already sitting here.</p><p>Often the same program was started twice. Find it with <code>ss -ltnp</code> on Linux or <code>netstat -ano</code> on Windows.</p></div></li>
+<li id="not-found" data-re="command not found|sh: (\d+: )?[^\n:]+: not found|is not recognized as (an internal|the name)|不是內部或外部命令"><code>command not found</code><div><p class="say">I don't know anyone by that name.</p><p>It may not be installed, or you haven't reopened the terminal since. Reopen it, then check the spelling.</p></div></li>
+<li id="module" data-re="cannot find module|module[ _]not[ _]found|modulenotfounderror|no module named"><code>Cannot find module</code><div><p class="say">A part is missing. The install may not have finished.</p><p>Reinstall the packages in that project. For Python, check that you're in the right virtual environment.</p></div></li>
+<li id="io-error" data-re="input/output error|disk i/o error|\beio\b"><code>Input/output error</code><div><p class="say">I can't read that part anymore.</p><p>The drive or its cable may be failing. Back up what you can still read, then investigate.</p></div></li>
+<li id="read-only" data-re="read-only file system|erofs"><code>Read-only file system</code><div><p class="say">Something looked wrong, so I've stopped all writing.</p><p>Linux can lock a drive after errors. Back up first, then check <code>dmesg</code> for the cause.</p></div></li>
+<li id="segfault" data-re="segmentation fault|segfault|sigsegv|0xc0000005"><code>Segmentation fault</code><div><p class="say">It walked into a room it shouldn't have, so I threw it out.</p><p>Update that program first. If many different programs do this, test your memory.</p></div></li>
+</ul>
+</div></section>
+<section class="last"><div class="w"><h2>Still stuck?</h2><p><a href="/en/#ask">Tell us about it</a>. We'll say for free whether we can help.</p></div></section>
+</main>
+<footer><div class="w"><span>Balor Lab</span><span>Developer: <a href="https://github.com/HentaiP">HentaiP</a></span></div></footer>
+<script>const q=document.getElementById("q"),o=document.getElementById("o"),m=document.getElementById("m"),a=[...document.querySelectorAll("li[data-re]")].map(e=>[new RegExp(e.dataset.re,"i"),e]);
+function go(){const t=q.value.trim();o.textContent="";let n=0;if(t)for(const[r,e]of a)if(!n&&r.test(t)){const c=e.cloneNode(true);c.removeAttribute("id");o.append(c);n++}
+m.hidden=!(t.length>5&&!n);if(!m.hidden)m.querySelector("a").href="mailto:balorlab.tw@gmail.com?subject="+encodeURIComponent(m.dataset.s)+"&body="+encodeURIComponent([...t].slice(0,1200).join(""))}
+q.addEventListener("input",go);go();</script>
+</body>
+</html>
