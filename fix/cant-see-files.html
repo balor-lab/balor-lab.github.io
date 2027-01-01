@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenClaw 在 Discord 裡看不到、改不了檔案？｜Balor Lab</title>
+<meta name="description" content="Discord 裡的 OpenClaw 找不到檔案，或改了找不到？依序檢查 Gateway 主機、工作資料夾、工具設定和沙盒。">
+<meta name="theme-color" content="#3f52ba">
+<link rel="canonical" href="https://balor-lab.github.io/fix/cant-see-files.html">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://balor-lab.github.io/fix/cant-see-files.html"><link rel="alternate" hreflang="en" href="https://balor-lab.github.io/en/fix/cant-see-files.html"><link rel="alternate" hreflang="x-default" href="https://balor-lab.github.io/en/fix/cant-see-files.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://balor-lab.github.io/fix/cant-see-files.html">
+<meta property="og:title" content="OpenClaw 在 Discord 裡看不到、改不了檔案？｜Balor Lab">
+<meta property="og:description" content="Discord 裡的 OpenClaw 找不到檔案，或改了找不到？依序檢查 Gateway 主機、工作資料夾、工具設定和沙盒。">
+<meta property="og:image" content="https://balor-lab.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233f52ba'/%3E%3Cpath d='M10 7h8a5 5 0 0 1 2 9.5a5 5 0 0 1-2 9.5h-8zM14 11v4h4a2 2 0 0 0 0-4zM14 18v4h4a2 2 0 0 0 0-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="/font/balor-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fix/fix.css">
+</head>
+<body>
+<header><div class="w">
+<nav aria-label="主選單"><a class="sign" href="/">Balor Lab</a>
+<div><a href="/#talk">諮詢</a><a href="/#price">服務</a><a href="/#works">作品</a><a href="/fix/">維修文章</a><a href="/#ask">聯絡</a><a href="/en/fix/cant-see-files.html" hreflang="en" lang="en">English</a></div></nav>
+<div class="top"><h1>OpenClaw <span>在 Discord 裡</span>看不到、改不了檔案？</h1><p>適用 OpenClaw 2026.12.23。查證日期：2027 年 1 月 1 日。</p></div>
+</div></header>
+<main><div class="w">
+<article>
+<p>Discord 裡的 OpenClaw 說找不到檔案，或說改好了、你在電腦上卻找不到。照下面順序查。</p>
+
+<h2>1. 確認檔案在哪台電腦</h2>
+<p>OpenClaw 的檔案工具讀寫的是 Gateway 主機上的檔案。Gateway 裝在 VPS，用筆電開 Discord 打字，它也看不到筆電裡的檔案。</p>
+<p>把檔案移到 Gateway 主機，或在檔案所在的電腦安裝 OpenClaw。兩台都要用，見第 5 步。</p>
+<p><strong>以下的指令都在 Gateway 主機執行。</strong></p>
+
+<h2>2. 檢查工作資料夾</h2>
+<pre>openclaw agents list</pre>
+<p>看 <code>Workspace:</code> 那行，預設是 <code>~/.openclaw/workspace</code>。把檔案放進去或放子資料夾，再試一次。沒開沙盒、<code>tools.fs.workspaceOnly</code> 沒有限制，而且執行帳號有權限時，也可以用絕對路徑讀其他位置。</p>
+
+<h2>3. 檢查檔案工具</h2>
+<pre>openclaw config get tools.profile
+openclaw config get tools.deny</pre>
+<p><code>tools.profile</code> 是 <code>messaging</code> 或 <code>minimal</code> 時，預設沒有 <code>ls</code>、<code>read</code>、<code>write</code>、<code>edit</code>、<code>apply_patch</code>（<code>group:fs</code>）。<code>coding</code> 和 <code>full</code> 有。顯示 <code>unset</code> 就是沒改過，不必動。</p>
+<p><code>tools.deny</code> 裡有 <code>group:fs</code>，或列出其中一個檔案工具，就會被擋。deny 優先，後面再開放也沒用。</p>
+<p>只想多開檔案工具、不開其他工具：profile 不動，把 <code>group:fs</code> 加進設定檔的 <code>tools.alsoAllow</code>。和 profile 一起用，<code>tools.allow</code> 和 <code>tools.alsoAllow</code> 不要寫在同一層。</p>
+<p class="warn">改成 <code>coding</code> 也會開放執行指令（<code>exec</code>）等其他工具。確定需要再做。</p>
+<pre>openclaw config set tools.profile coding
+openclaw gateway restart</pre>
+
+<h2>4. 檢查 Discord 的沙盒</h2>
+<p><code>agents.defaults.sandbox.mode</code> 設成 <code>non-main</code> 時，Discord 的頻道、群組和別人傳來的私訊會在沙盒裡執行。沙盒預設看不到你的工作資料夾，它寫的檔案在另一個地方。</p>
+<p>下面假設你只有一個助理、用預設的本機 Docker 沙盒。有多個助理的，先看 <code>agents.entries.*.sandbox</code> 有沒有覆寫。</p>
+<p>先用 JSON 找頻道的完整 session key。只有一個助理時：</p>
+<pre>openclaw sessions --json</pre>
+<p>多個助理的加 <code>--agent &lt;id&gt;</code>。複製 <code>sessions[].key</code>，換掉下例的 <code>agent:main:discord:channel:123456789</code>：</p>
+<pre>openclaw sandbox explain --session agent:main:discord:channel:123456789</pre>
+<p>看到 <code>runtime: direct</code> 就是沒有沙盒，這段跳過；沒有沙盒時工作資料夾就是第 2 步查到的那個。</p>
+<p>以下是 OpenClaw 2026.12.23，<code>mode: non-main</code>、<code>workspaceAccess: none</code> 的輸出：</p>
+<pre>runtime: sandboxed
+workspaceAccess: none ...
+workspaceMounts:
+  - ~/.openclaw/sandboxes/workspace-... -> /workspace rw (workspace)</pre>
+<p>這裡的 <code>/workspace</code> 是沙盒自己的資料夾，不是 <code>~/.openclaw/workspace</code>。三種 <code>workspaceAccess</code>：</p>
+<ul>
+<li><code>none</code>（預設）：看不到你的工作資料夾，沙盒用 <code>~/.openclaw/sandboxes</code> 下的資料夾。</li>
+<li><code>ro</code>：工作資料夾掛在 <code>/agent</code>，唯讀，<code>write</code>、<code>edit</code> 不能用。</li>
+<li><code>rw</code>：掛在 <code>/workspace</code>，可讀可寫。</li>
+</ul>
+<p>只要讀檔就用 <code>ro</code>。那是全域預設，所有繼承它的助理和頻道都會受影響。</p>
+<p class="warn">開 <code>rw</code> 後，能在 Discord 跟這個助理說話的人也可能改你的工作資料夾。只在自己的私人伺服器、已限制使用者的情況開啟。</p>
+<p>重建會移除容器。只存在容器裡的資料會遺失，主機掛載的檔案會留在主機上。變更設定前，先記下 <code>sandbox explain</code> 顯示的 <code>effectiveHostWorkspaceRoot</code>；變更掛載後，原本的檔案到那個舊目錄找。SSH 和 OpenShell 的 remote 模式會刪除所選範圍的遠端工作區。多個助理時，<code>--agent &lt;id&gt;</code> 會選到該助理所有符合的沙盒，要只重建一支就用 <code>--session</code>。</p>
+<pre>openclaw config set agents.defaults.sandbox.workspaceAccess rw
+openclaw sandbox list
+openclaw gateway stop
+openclaw sandbox recreate --session "沙盒清單裡的 Session 值"
+openclaw gateway start</pre>
+<p>重建用的是 <code>sandbox list</code> 裡的 Session 值，不是對話的 key。平常在前景跑 Gateway 的，把 stop 和 start 換成關掉再開，一樣要先停再重建。</p>
+<p><code>/new</code> 和 <code>/reset</code> 只換對話，不換沙盒容器。</p>
+
+<h2>5. Gateway 在 VPS，檔案在另一台電腦</h2>
+<p>這不是改一個設定就好。要把另一台配成節點（node），核准它被允許的命令，檔案也不會自動改由那台提供。官方步驟：<a href="https://docs.openclaw.ai/help/faq/remote-gateways-and-nodes">遠端 Gateway 與節點</a>、<a href="https://docs.openclaw.ai/nodes/pairing-and-status">節點配對</a>、<a href="https://docs.openclaw.ai/nodes/file-transfers">節點檔案傳輸</a>。只配對你信得過的電腦。</p>
+
+<h2>確認</h2>
+<p>在目標工作資料夾放一個沒有敏感資料的小檔案，寫一句隨機短句，請助理讀出來。用 <code>ro</code> 的，檔案在沙盒裡的 <code>/agent/檔名</code>。要測寫入，在沒有沙盒或使用 <code>rw</code> 的情況下，請助理用一個新的檔名建立檔案，不要指定完整路徑，再到第 2 步查到的工作資料夾找。使用 <code>ro</code> 的，讀出短句就完成了。不要把完整路徑貼到多人頻道。</p>
+
+<h2>查證</h2>
+<p>2027 年 1 月 1 日，Linux、OpenClaw 2026.12.23、乾淨的家目錄。設 <code>sandbox.mode: non-main</code>，用 <code>openclaw sandbox explain</code> 比對 <code>workspaceAccess</code> 的 <code>none</code>、<code>ro</code>、<code>rw</code>。沒有實測 Docker 沙盒啟動、Discord 連線、VPS 節點配對、macOS 和 Windows。</p>
+<p>官方文件：<a href="https://docs.openclaw.ai/gateway/sandboxing">沙盒</a>、<a href="https://docs.openclaw.ai/gateway/sandboxing/workspace-access">沙盒的工作資料夾存取</a>、<a href="https://docs.openclaw.ai/gateway/sandboxing/modes-scope-and-backend">沙盒模式</a>、<a href="https://docs.openclaw.ai/concepts/agent-workspace">Agent 工作資料夾</a>、<a href="https://docs.openclaw.ai/gateway/config-tools/tool-policy">工具設定</a>、<a href="https://docs.openclaw.ai/tools/multi-agent-sandbox-tools">多助理與工具</a>、<a href="https://docs.openclaw.ai/cli/sandbox">sandbox 指令</a></p>
+
+<p class="end">還是找不到？<a href="mailto:balorlab.tw@gmail.com?subject=%E8%AB%AE%E8%A9%A2%EF%BC%9A%E6%AA%94%E6%A1%88">寫信給我們</a>，免費確認能不能幫。諮詢一次 NT$1,500。</p>
+</article>
+</div></main>
+<footer><div class="w"><span>Balor Lab 巴洛爾研究所</span><span>開發者 <a href="https://github.com/HentaiP">HentaiP</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenClaw in Discord can't see or change your files | Balor Lab</title>
+<meta name="description" content="OpenClaw in Discord can't find your files, or saves changes you can't find? Check the Gateway machine, workspace, tool settings and sandbox, in that order.">
+<meta name="theme-color" content="#3f52ba">
+<link rel="canonical" href="https://balor-lab.github.io/en/fix/cant-see-files.html">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://balor-lab.github.io/fix/cant-see-files.html"><link rel="alternate" hreflang="en" href="https://balor-lab.github.io/en/fix/cant-see-files.html"><link rel="alternate" hreflang="x-default" href="https://balor-lab.github.io/en/fix/cant-see-files.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://balor-lab.github.io/en/fix/cant-see-files.html">
+<meta property="og:title" content="OpenClaw in Discord can't see or change your files | Balor Lab">
+<meta property="og:description" content="OpenClaw in Discord can't find your files, or saves changes you can't find? Check the Gateway machine, workspace, tool settings and sandbox, in that order.">
+<meta property="og:image" content="https://balor-lab.github.io/img/og-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233f52ba'/%3E%3Cpath d='M10 7h8a5 5 0 0 1 2 9.5a5 5 0 0 1-2 9.5h-8zM14 11v4h4a2 2 0 0 0 0-4zM14 18v4h4a2 2 0 0 0 0-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="/font/balor-marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fix/fix.css">
+</head>
+<body>
+<header><div class="w">
+<nav aria-label="Main"><a class="sign" href="/en/">Balor Lab</a>
+<div><a href="/en/#talk">Consultation</a><a href="/en/#price">Services</a><a href="/en/#works">Work</a><a href="/en/fix/">Fixes</a><a href="/en/#ask">Contact</a><a href="/fix/cant-see-files.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW">中文</a></div></nav>
+<div class="top"><h1>OpenClaw <span>in Discord</span> can't see or change your files</h1><p>Tested with OpenClaw 2026.12.23. Checked January 1, 2027.</p></div>
+</div></header>
+<main><div class="w">
+<article>
+<p>OpenClaw in Discord says it can't find a file, or says it saved changes you can't find. Check these in order.</p>
+
+<h2>1. Which computer the file is on</h2>
+<p>OpenClaw's file tools read and write files on the Gateway host. If the Gateway runs on a VPS, typing in Discord from your laptop doesn't give it your laptop's files.</p>
+<p>Move the file to the Gateway host, or install OpenClaw on the computer that has the files. If you need both machines, see step 5.</p>
+<p><strong>Run the commands below on the Gateway host.</strong></p>
+
+<h2>2. Check the workspace</h2>
+<pre>openclaw agents list</pre>
+<p>The <code>Workspace:</code> line is the folder. The default is <code>~/.openclaw/workspace</code>. Put the file there or in a subfolder and ask again. Without a sandbox, and with no <code>tools.fs.workspaceOnly</code> limit and enough file permissions for the account running it, it can also open files elsewhere by absolute path.</p>
+
+<h2>3. Check the file tools</h2>
+<pre>openclaw config get tools.profile
+openclaw config get tools.deny</pre>
+<p>With <code>tools.profile</code> set to <code>messaging</code> or <code>minimal</code>, there is no <code>ls</code>, <code>read</code>, <code>write</code>, <code>edit</code> or <code>apply_patch</code> (<code>group:fs</code>). <code>coding</code> and <code>full</code> include them. If it prints <code>unset</code>, it was never changed and you can leave it.</p>
+<p><code>tools.deny</code> blocks them too if it lists <code>group:fs</code> or any of those file tools. Deny wins; allowing one later doesn't bring it back.</p>
+<p>To add only the file tools: leave the profile alone and put <code>group:fs</code> in <code>tools.alsoAllow</code> in your config. Use it with a profile, and don't set <code>tools.allow</code> and <code>tools.alsoAllow</code> at the same level.</p>
+<p class="warn">Switching to <code>coding</code> also opens shell commands (<code>exec</code>) and other tools. Only do it if you want those.</p>
+<pre>openclaw config set tools.profile coding
+openclaw gateway restart</pre>
+
+<h2>4. Check the Discord sandbox</h2>
+<p>With <code>agents.defaults.sandbox.mode</code> set to <code>non-main</code>, Discord channels, groups and DMs from other people run in a sandbox. By default the sandbox can't see your workspace, and the files it writes are somewhere else.</p>
+<p>This assumes one agent and the default local Docker sandbox. With several agents, check <code>agents.entries.*.sandbox</code> for overrides first.</p>
+<p>Find the channel's full session key in JSON. With one agent:</p>
+<pre>openclaw sessions --json</pre>
+<p>With several agents, add <code>--agent &lt;id&gt;</code>. Copy <code>sessions[].key</code> and replace the one below:</p>
+<pre>openclaw sandbox explain --session agent:main:discord:channel:123456789</pre>
+<p>If it shows <code>runtime: direct</code>, there is no sandbox and you can skip this step; the workspace is the one from step 2.</p>
+<p>On OpenClaw 2026.12.23 with <code>mode: non-main</code> and <code>workspaceAccess: none</code>, the output looks like this:</p>
+<pre>runtime: sandboxed
+workspaceAccess: none ...
+workspaceMounts:
+  - ~/.openclaw/sandboxes/workspace-... -> /workspace rw (workspace)</pre>
+<p>That <code>/workspace</code> is the sandbox's own folder, not <code>~/.openclaw/workspace</code>. The three settings:</p>
+<ul>
+<li><code>none</code> (default): no access to your workspace; the sandbox uses a folder under <code>~/.openclaw/sandboxes</code>.</li>
+<li><code>ro</code>: the workspace is mounted at <code>/agent</code>, read-only; <code>write</code> and <code>edit</code> don't work.</li>
+<li><code>rw</code>: mounted at <code>/workspace</code>, read-write.</li>
+</ul>
+<p>Use <code>ro</code> if you only need to read files. This is a global default, so it applies to every agent and channel that inherits it.</p>
+<p>Recreating a Docker sandbox removes the container. Files stored only in the container are lost. Files in host-mounted folders remain on the host. Before changing the setting, note the <code>effectiveHostWorkspaceRoot</code> that <code>sandbox explain</code> shows; after the mount changes, look for the old files in that folder. SSH and OpenShell in remote mode delete the selected remote workspace. With several agents, <code>--agent &lt;id&gt;</code> matches every sandbox of that agent; use <code>--session</code> for just one.</p>
+<p class="warn">With <code>rw</code>, anyone allowed to talk to the bot in Discord may be able to change your workspace. Only turn it on for a private server with restricted access.</p>
+<pre>openclaw config set agents.defaults.sandbox.workspaceAccess rw
+openclaw sandbox list
+openclaw gateway stop
+openclaw sandbox recreate --session "Session value from sandbox list"
+openclaw gateway start</pre>
+<p>Recreate uses the Session value from <code>sandbox list</code>, not the chat key. If you run the Gateway in the foreground, stop it and start it again instead of using stop and start, but still recreate while it's stopped.</p>
+<p><code>/new</code> and <code>/reset</code> replace the conversation, not the sandbox container.</p>
+
+<h2>5. Gateway on a VPS, files on another computer</h2>
+<p>That isn't one setting. You have to pair the other computer as a node and approve the commands it's allowed to run, and the file tools still don't move there by themselves. Official steps: <a href="https://docs.openclaw.ai/help/faq/remote-gateways-and-nodes">Remote gateways and nodes</a>, <a href="https://docs.openclaw.ai/nodes/pairing-and-status">Node pairing</a>, <a href="https://docs.openclaw.ai/nodes/file-transfers">Node file transfers</a>. Only pair a computer you trust.</p>
+
+<h2>Check it worked</h2>
+<p>Put a small file with no sensitive data and one random sentence in the target workspace, and ask the bot to read the sentence. With <code>ro</code>, the file is at <code>/agent/&lt;filename&gt;</code> inside the sandbox. To test writing, with no sandbox or with <code>rw</code>, ask the bot to create a file using just a new filename, without a full path, and check the workspace from step 2. For <code>ro</code>, stop after the read test. Don't paste full paths into a shared channel.</p>
+
+<h2>Tested</h2>
+<p>January 1, 2027, on Linux with OpenClaw 2026.12.23 in a clean home directory. We set <code>sandbox.mode: non-main</code> and compared <code>workspaceAccess</code> <code>none</code>, <code>ro</code> and <code>rw</code> with <code>openclaw sandbox explain</code>. We did not start a Docker sandbox, connect Discord, pair a VPS node, or test macOS or Windows.</p>
+<p>Official docs: <a href="https://docs.openclaw.ai/gateway/sandboxing">Sandboxing</a>, <a href="https://docs.openclaw.ai/gateway/sandboxing/workspace-access">Workspace access</a>, <a href="https://docs.openclaw.ai/gateway/sandboxing/modes-scope-and-backend">Modes, scope and backend</a>, <a href="https://docs.openclaw.ai/concepts/agent-workspace">Agent workspace</a>, <a href="https://docs.openclaw.ai/gateway/config-tools/tool-policy">Tool policy</a>, <a href="https://docs.openclaw.ai/tools/multi-agent-sandbox-tools">Multi-agent sandbox and tools</a>, <a href="https://docs.openclaw.ai/cli/sandbox">sandbox CLI</a></p>
+
+<p class="end">Still stuck? <a href="mailto:balorlab.tw@gmail.com?subject=Consultation%3A%20file%20access">Email us</a> and we'll tell you for free whether we can help. A consultation is US$60.</p>
+</article>
+</div></main>
+<footer><div class="w"><span>Balor Lab</span><span>Developer: <a href="https://github.com/HentaiP">HentaiP</a></span></div></footer>
+</body>
+</html>
